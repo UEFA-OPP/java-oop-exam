@@ -2,29 +2,56 @@ import java.util.ArrayList;
 
 public class FoodStation {
 
-    // TODO: private талбаруудыг зарлана уу
-    // - ner (String)
-    // - menu (ArrayList<String>) — хоолны нэрсийн жагсаалт
-    // - uneNuud (ArrayList<Integer>) — хоолны үнүүдийн жагсаалт (menu-тэй ижил индекстэй)
-    // - niitOrlogo (int, анхны утга 0)
+    // 1. Private талбарууд (Encapsulation)
+    private String ner;
+    private ArrayList<String> menu;
+    private ArrayList<Integer> uneNuud;
+    private int niitOrlogo = 0;
 
-    // TODO: Constructor бичнэ үү
-    // FoodStation(String ner)
-    // - menu болон uneNuud-ийг шинэ ArrayList-ээр үүсгэнэ
+    // 2. Constructor - Жагсаалтуудаа заавал эхлүүлж (initialize) өгнө
+    public FoodStation(String ner) {
+        this.ner = ner;
+        this.menu = new ArrayList<>();
+        this.uneNuud = new ArrayList<>();
+    }
 
-    // TODO: tsesNemeh(String hool, int une) method бичнэ үү
-    // - menu-д хоолны нэр, uneNuud-д үнийг нэмнэ
+    // 3. Цэс нэмэх
+    public void tsesNemeh(String hool, int une) {
+        menu.add(hool);
+        uneNuud.add(une);
+    }
 
-    // TODO: zahialga(String hool) method бичнэ үү
-    // - menu.indexOf(hool) ашиглан хоол хайна
-    // - Олдохгүй бол "❌ Цэсэнд байхгүй" буцаана
-    // - Олдвол niitOrlogo-д үнийг нэмж, "✅ hool бэлтгэж байна" буцаана
+    // 4. Захиалга авах
+    public String zahialga(String hool) {
+        int index = menu.indexOf(hool);
+        
+        if (index == -1) {
+            return "❌ Цэсэнд байхгүй";
+        }
+        
+        int une = uneNuud.get(index);
+        this.niitOrlogo += une;
+        return "✅ " + hool + " бэлтгэж байна";
+    }
 
-    // TODO: hamgiinHvnstei() method бичнэ үү
-    // - uneNuud дотроос хамгийн их утгыг олж, тухайн индексийн хоолны нэрийг буцаана
-    // - Хэрэв цэс хоосон бол "Цэс хоосон" буцаана
+    // 5. Хамгийн үнэтэй хоол олох
+    public String hamgiinHvnstei() {
+        if (menu.isEmpty()) {
+            return "Цэс хоосон";
+        }
+        
+        int maxIndex = 0;
+        for (int i = 1; i < uneNuud.size(); i++) {
+            if (uneNuud.get(i) > uneNuud.get(maxIndex)) {
+                maxIndex = i;
+            }
+        }
+        return menu.get(maxIndex);
+    }
 
-    // TODO: toString() method бичнэ үү
-    // Формат: "🍜 [нэр] | Цэс: X хоол | Орлого: Y₮"
-
+    // 6. toString() - Станцын мэдээлэл
+    @Override
+    public String toString() {
+        return "🍜 " + ner + " | Цэс: " + menu.size() + " хоол | Орлого: " + niitOrlogo + "₮";
+    }
 }

@@ -1,28 +1,46 @@
 public class SpaceShip {
 
-    // TODO: private талбаруудыг зарлана уу
-    // - ner (String)
-    // - tulsh (int, анхны утга 100)
-    // - zorchigch (int, анхны утга 0)
-    // - km (double, анхны утга 0)
+    // 1. Private талбарууд (Encapsulation)
+    private String ner;
+    private int tulsh = 100;
+    private int zorchigch = 0;
+    private double km = 0.0;
 
-    // TODO: Constructor бичнэ үү
-    // SpaceShip(String ner)
+    // 2. Constructor
+    public SpaceShip(String ner) {
+        this.ner = ner;
+    }
 
-    // TODO: zorchigchAvah(int too) method бичнэ үү
-    // - Зорчигч нэмнэ
-    // - Хэрэв нийт зорчигч 10-аас хэтэрвэл "Багтаамж хэтэрлээ!" буцаана
-    // - Амжилттай бол "X зорчигч нэмэгдлээ" буцаана
+    // 3. Зорчигч авах функц
+    public String zorchigchAvah(int too) {
+        if (this.zorchigch + too > 10) {
+            return "Багтаамж хэтэрлээ!";
+        }
+        this.zorchigch += too;
+        return too + " зорчигч нэмэгдлээ";
+    }
 
-    // TODO: nisleg(double zai) method бичнэ үү
-    // - Түлшний зарцуулалт: zai * 0.5
-    // - Хэрэв түлш хүрэлцэхгүй бол "Түлш дутуу!" буцаана
-    // - Амжилттай бол km нэмэгдэж, "Нислэг амжилттай! X км нисэв" буцаана
+    // 4. Нислэг хийх функц
+    public String nisleg(double zai) {
+        double zartsulalt = zai * 0.5;
+        
+        if (this.tulsh < zartsulalt) {
+            return "Түлш дутуу!";
+        }
+        
+        this.tulsh -= (int) zartsulalt;
+        this.km += zai;
+        return "Нислэг амжилттай! " + zai + " км нисэв";
+    }
 
-    // TODO: tulshTsenegleh(int hemjee) method бичнэ үү
-    // - Түлш нэмнэ, гэхдээ 100-аас хэтрэхгүй (Math.min ашиглах)
+    // 5. Түлш цэнэглэх (Math.min ашиглах)
+    public void tulshTsenegleh(int hemjee) {
+        this.tulsh = Math.min(100, this.tulsh + hemjee);
+    }
 
-    // TODO: toString() method бичнэ үү
-    // Формат: "🚀 [нэр] | Түлш: X% | Зорчигч: Y | Нийт: Z км"
-
+    // 6. toString() - Хөлгийн мэдээлэл харуулах
+    @Override
+    public String toString() {
+        return "🚀 " + ner + " | Түлш: " + tulsh + "% | Зорчигч: " + zorchigch + " | Нийт: " + km + " км";
+    }
 }
