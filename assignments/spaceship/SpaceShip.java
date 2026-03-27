@@ -1,28 +1,50 @@
 public class SpaceShip {
 
-    // TODO: private талбаруудыг зарлана уу
-    // - ner (String)
-    // - tulsh (int, анхны утга 100)
-    // - zorchigch (int, анхны утга 0)
-    // - km (double, анхны утга 0)
+    // 1. Private талбаруудыг зарлах
+    private String ner;
+    private int tulsh;
+    private int zorchigch;
+    private double km;
 
-    // TODO: Constructor бичнэ үү
-    // SpaceShip(String ner)
+    // 2. Constructor: Зөвхөн нэрийг авч, бусад утгыг анхны утгаар нь онооно
+    public SpaceShip(String ner) {
+        this.ner = ner;
+        this.tulsh = 100;    // Анхны утга 100
+        this.zorchigch = 0;  // Анхны утга 0
+        this.km = 0.0;       // Анхны утга 0.0
+    }
 
-    // TODO: zorchigchAvah(int too) method бичнэ үү
-    // - Зорчигч нэмнэ
-    // - Хэрэв нийт зорчигч 10-аас хэтэрвэл "Багтаамж хэтэрлээ!" буцаана
-    // - Амжилттай бол "X зорчигч нэмэгдлээ" буцаана
+    // 3. Зорчигч авах метод
+    public String zorchigchAvah(int too) {
+        if (this.zorchigch + too > 10) {
+            return "Багтаамж хэтэрлээ!";
+        } else {
+            this.zorchigch += too;
+            return too + " зорчигч нэмэгдлээ";
+        }
+    }
 
-    // TODO: nisleg(double zai) method бичнэ үү
-    // - Түлшний зарцуулалт: zai * 0.5
-    // - Хэрэв түлш хүрэлцэхгүй бол "Түлш дутуу!" буцаана
-    // - Амжилттай бол km нэмэгдэж, "Нислэг амжилттай! X км нисэв" буцаана
+    // 4. Нислэг хийх метод
+    public String nisleg(double zai) {
+        double zartsuulalt = zai * 0.5;
+        if (this.tulsh < zartsuulalt) {
+            return "Түлш дутуу!";
+        } else {
+            this.tulsh -= zartsuulalt; // Түлш хасагдана
+            this.km += zai;           // Нийт явсан зам нэмэгдэнэ
+            return "Нислэг амжилттай! " + zai + " км нисэв";
+        }
+    }
 
-    // TODO: tulshTsenegleh(int hemjee) method бичнэ үү
-    // - Түлш нэмнэ, гэхдээ 100-аас хэтрэхгүй (Math.min ашиглах)
+    // 5. Түлш цэнэглэх метод
+    public void tulshTsenegleh(int hemjee) {
+        // Math.min ашиглан 100-аас хэтрүүлэхгүйгээр нэмэх
+        this.tulsh = Math.min(100, this.tulsh + hemjee);
+    }
 
-    // TODO: toString() method бичнэ үү
-    // Формат: "🚀 [нэр] | Түлш: X% | Зорчигч: Y | Нийт: Z км"
-
+    // 6. toString() метод - Мэдээллийг форматлаж харуулах
+    @Override
+    public String toString() {
+        return "🚀 " + ner + " | Түлш: " + tulsh + "% | Зорчигч: " + zorchigch + " | Нийт: " + km + " км";
+    }
 }
